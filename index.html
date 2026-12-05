@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glo &amp; Glam | Hair &amp; Nail Studio</title>
+<style>
+:root {
+    --primary: #d4a373;
+    --primary-dark: #b5835a;
+    --bg-light: #fefae0;
+    --bg-white: #ffffff;
+    --text-dark: #2b2d42;
+    --text-muted: #6c757d;
+    --accent: #faedcd;
+    --hair-badge: #e07a5f;
+    --nail-badge: #3d5a80;
+    --whatsapp: #25D366;
+    --border-color: #e9ecef;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+html { scroll-behavior: smooth; }
+body { color: var(--text-dark); background-color: var(--bg-white); line-height: 1.6; }
+header { background-color: var(--bg-white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+.navbar { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.6rem; font-weight: 700; color: var(--text-dark); text-decoration: none; }
+.logo span { color: var(--primary); }
+.nav-links { list-style: none; display: flex; gap: 2rem; }
+.nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; }
+.btn { background-color: var(--primary); color: #fff; padding: 0.7rem 1.5rem; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
+.btn:hover { background-color: var(--primary-dark); }
+.btn-whatsapp { background-color: var(--whatsapp); color: #fff; width: 100%; text-align: center; margin-top: 0.75rem; }
+.btn-whatsapp:hover { background-color: #1da851; }
+.hero { background: linear-gradient(135deg, var(--bg-light) 0%, var(--accent) 100%); padding: 4rem 2rem; text-align: center; }
+.hero-content { max-width: 900px; margin: 0 auto 3rem; }
+.hero h1 { font-size: 2.6rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 2rem; }
+.landing-gallery { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.gallery-card { background: var(--bg-white); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.gallery-card img { width: 100%; height: 340px; object-fit: cover; display: block; background: #f0f0f0; }
+.gallery-caption { padding: 1rem; font-weight: 600; }
+.section { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+.section-title { text-align: center; font-size: 2.1rem; margin-bottom: 0.5rem; }
+.section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+.service-card { border: 1px solid var(--border-color); border-radius: 10px; padding: 2rem; background: var(--bg-white); display: flex; flex-direction: column; justify-content: space-between; }
+.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: #fff; margin-bottom: 1rem; width: fit-content; }
+.badge-hair { background-color: var(--hair-badge); }
+.badge-nail { background-color: var(--nail-badge); }
+.service-price { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); margin: 0.5rem 0 1rem; }
+.service-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.calendar-wrapper { background-color: var(--bg-light); padding: 4rem 2rem; }
+.calendar-container { max-width: 900px; margin: 0 auto; }
+.capacity-legend { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; background: #fff; padding: 0.5rem 1rem; border-radius: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.current-month-card { background: var(--bg-white); border-radius: 12px; padding: 2rem; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+.month-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+.month-header { font-size: 1.5rem; font-weight: 700; }
+.nav-btn { background: #f1f3f4; border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1.2rem; font-weight: bold; }
+.nav-btn:hover { background: #e8eaed; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+.day-name { text-align: center; font-weight: 700; color: var(--text-muted); font-size: 0.9rem; padding-bottom: 0.5rem; }
+.calendar-day { border: 1px solid var(--border-color); border-radius: 8px; min-height: 90px; padding: 0.5rem; cursor: pointer; background: #fff; display: flex; flex-direction: column; justify-content: space-between; transition: 0.15s; }
+.calendar-day:hover:not(.empty):not(.past) { border-color: var(--primary); background-color: #fffdf7; }
+.calendar-day.empty { background: transparent; border: none; cursor: default; }
+.calendar-day.past { background: #f8f9fa; color: #adb5bd; cursor: not-allowed; }
+.calendar-day.selected { border-color: var(--primary); background: #fff8ee; box-shadow: 0 0 0 2px var(--primary); }
+.day-number { font-weight: 700; }
+.booking-pills { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+.pill { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; color: #fff; font-weight: 600; }
+.pill-hair { background-color: var(--hair-badge); }
+.pill-nail { background-color: var(--nail-badge); }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 1rem; }
+.modal-overlay.active { display: flex; }
+.modal-box { background: var(--bg-white); border-radius: 12px; max-width: 520px; width: 100%; padding: 2rem; position: relative; max-height: 90vh; overflow-y: auto; }
+.close-modal { position: absolute; top: 1rem; right: 1.25rem; font-size: 1.6rem; background: none; border: none; cursor: pointer; color: #666; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.form-group input, .form-group select { width: 100%; padding: 0.65rem; border: 1px solid #ced4da; border-radius: 6px; font-size: 1rem; }
+.time-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.5rem; }
+.time-slot-btn { padding: 0.6rem; border: 1px solid var(--primary); background: #fff; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.15s; }
+.time-slot-btn:hover:not(:disabled) { background: #fff8ee; }
+.time-slot-btn.selected { background: var(--primary); color: #fff; }
+.time-slot-btn:disabled { background: #e9ecef; border-color: #dee2e6; color: #adb5bd; cursor: not-allowed; text-decoration: line-through; }
+.confirm-btn { width: 100%; margin-top: 0.5rem; }
+.confirm-btn:disabled { background: #ccc; cursor: not-allowed; }
+.selected-info { background: #f8f9fa; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.95rem; }
+footer { background: var(--text-dark); color: #fff; text-align: center; padding: 2rem; margin-top: 2rem; }
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2rem; }
+    .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">Glo <span>&amp;</span> Glam</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services &amp; Pricing</a></li>
+            <li><a href="#schedule">Availability</a></li>
+        </ul>
+        <button type="button" class="btn open-booking-trigger">Book Now</button>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Elevate Your Crown &amp; Nails at Glo &amp; Glam</h1>
+        <p>Luxury protective braiding, precision hair styling, and bespoke nail artistry tailored to your glow.</p>
+        <button type="button" class="btn open-booking-trigger">Schedule Your Appointment</button>
+    </div>
+
+    <div class="landing-gallery">
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&h=400&fit=crop" alt="Braided Hair Styling">
+            <div class="gallery-caption">Signature Braids &amp; Protective Styles</div>
+        </div>
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop" alt="Luxury Hair Styling">
+            <div class="gallery-caption">Silk Presses, Colour &amp; Blowouts</div>
+        </div>
+        <div class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=400&fit=crop" alt="Manicure and Nail Art">
+            <div class="gallery-caption">Gel Extensions &amp; Custom Nail Art</div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <h2 class="section-title">Studio Services &amp; Pricing</h2>
+    <p class="section-subtitle">Select any treatment below to check open slots on our live calendar</p>
+
+    <div class="services-grid">
+        <!-- Hair Services -->
+        <div class="service-card">
+            <div>
+                <span class="badge badge-hair">Hair Studio (Max 3 / Slot)</span>
+                <h3>Knotless Braids &amp; Cornrows</h3>
+                <div class="service-price">From R650 • 3 hrs</div>
+                <p>Lightweight, tension-free braiding styles crafted for longevity and scalp comfort.</p>
+            </div>
+            <button type="button" class="btn open-booking-trigger" data-service="hair" data-treatment="Knotless Braids">Book Braids</button>
+        </div>
+
+        <div class="service-card">
+            <div>
+                <span class="badge badge-hair">Hair Studio (Max 3 / Slot)</span>
+                <h3>Silk Press &amp; Blowout</h3>
+                <div class="service-price">From R450 • 2 hrs</div>
+                <p>Smooth, shiny, bouncy finish with heat protection and lasting results.</p>
+            </div>
+            <button type="button" class="btn open-booking-trigger" data-service="hair" data-treatment="Silk Press">Book Silk Press</button>
+        </div>
+
+        <div class="service-card">
+            <div>
+                <span class="badge badge-hair">Hair Studio (Max 3 / Slot)</span>
+                <h3>Colour &amp; Highlights</h3>
+                <div class="service-price">From R850 • 3–4 hrs</div>
+                <p>Custom colour formulations and dimensional highlights for a natural glow.</p>
+            </div>
+            <button type="button" class="btn open-booking-trigger" data-service="hair" data-treatment="Colour & Highlights">Book Colour</button>
+        </div>
+
+        <!-- Nail Services -->
+        <div class="service-card">
+            <div>
+                <span class="badge badge-nail">Nail Studio (Max 2 / Slot)</span>
+                <h3>Gel Manicure</h3>
+                <div class="service-price">From R280 • 1 hr</div>
+                <p>Long-lasting gel polish with careful cuticle care and glossy finish.</p>
+            </div>
+            <button type="button" class="btn open-booking-trigger" data-service="nail" data-treatment="Gel Manicure">Book Gel Mani</button>
+        </div>
+
+        <div class="service-card">
+            <div>
+                <span class="badge badge-nail">Nail Studio (Max 2 / Slot)</span>
+                <h3>Gel Extensions / Acrylic</h3>
+                <div class="service-price">From R450 • 2 hrs</div>
+                <p>Strong, natural-looking extensions with optional custom nail art.</p>
+            </div>
+            <button type="button" class="btn open-booking-trigger" data-service="nail" data-treatment="Gel Extensions">Book Extensions</button>
+        </div>
+
+        <div class="service-card">
+            <div>
+                <span class="badge badge-nail">Nail Studio (Max 2 / Slot)</span>
+                <h3>Custom Nail Art</h3>
+                <div class="service-price">From R350 • 1.5 hrs</div>
+                <p>Hand-painted designs, chrome, gems and seasonal specials.</p>
+            </div>
+            <button type="button" class="btn open-booking-trigger" data-service="nail" data-treatment="Custom Nail Art">Book Nail Art</button>
+        </div>
+    </div>
+</section>
+
+<section id="schedule" class="calendar-wrapper">
+    <div class="calendar-container">
+        <h2 class="section-title">Live Availability</h2>
+        <p class="section-subtitle">Click a day to see open time slots and book</p>
+
+        <div class="capacity-legend">
+            <div class="legend-item"><span class="dot" style="background:var(--hair-badge)"></span> Hair (max 3)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--nail-badge)"></span> Nail (max 2)</div>
+        </div>
+
+        <div class="current-month-card">
+            <div class="month-nav">
+                <button type="button" class="nav-btn" id="prevMonthBtn">‹</button>
+                <div class="month-header" id="monthYearDisplay">Month Year</div>
+                <button type="button" class="nav-btn" id="nextMonthBtn">›</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Days rendered by JS -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" class="modal-overlay">
+    <div class="modal-box">
+        <button type="button" class="close-modal" id="closeModalBtn">&times;</button>
+        <h2 style="margin-bottom: 1rem;">Book Your Appointment</h2>
+
+        <div class="selected-info" id="selectedInfo">
+            Select a date on the calendar or choose a service first.
+        </div>
+
+        <form id="bookingForm">
+            <div class="form-group">
+                <label for="serviceType">Service Type</label>
+                <select id="serviceType" required>
+                    <option value="">-- Select Service --</option>
+                    <option value="hair">Hair Studio</option>
+                    <option value="nail">Nail Studio</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="treatment">Treatment</label>
+                <select id="treatment" required>
+                    <option value="">-- Select Treatment --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Available Time Slots</label>
+                <div class="time-slots-grid" id="timeSlotsContainer">
+                    <p style="grid-column:1/-1;color:#888;font-size:0.9rem;">Pick a date first</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="clientName">Full Name</label>
+                <input type="text" id="clientName" required placeholder="Your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="clientPhone">Phone / WhatsApp</label>
+                <input type="tel" id="clientPhone" required placeholder="e.g. 082 123 4567">
+            </div>
+
+            <div class="form-group">
+                <label for="clientEmail">Email (optional)</label>
+                <input type="email" id="clientEmail" placeholder="you@example.com">
+            </div>
+
+            <button type="submit" class="btn confirm-btn" id="confirmBtn" disabled>Confirm Appointment</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 Glo &amp; Glam Hair &amp; Nail Studio • Johannesburg</p>
+    <p style="margin-top:0.5rem;opacity:0.8;">WhatsApp bookings preferred</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // ========== STATE ==========
+    let displayedYear = new Date().getFullYear();
+    let displayedMonth = new Date().getMonth();
+    let selectedDateStr = null;
+    let selectedTimeStr = null;
+    let selectedService = null;
+    let selectedTreatment = null;
+
+    const availableHours = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
+    const capacity = { hair: 3, nail: 2 };
+
+    // Load existing bookings from localStorage
+    // Structure: { "2025-12-10": { "09:00": { hair: 2, nail: 1 }, ... } }
+    let bookings = JSON.parse(localStorage.getItem("gloGlamBookings")) || {};
+
+    // Treatment options
+    const treatments = {
+        hair: ["Knotless Braids", "Silk Press", "Colour & Highlights", "Cornrows", "Blowout"],
+        nail: ["Gel Manicure", "Gel Extensions", "Custom Nail Art", "Pedicure", "Nail Repair"]
+    };
+
+    // ========== DOM ELEMENTS ==========
+    const modal = document.getElementById("bookingModal");
+    const closeBtn = document.getElementById("closeModalBtn");
+    const prevMonthBtn = document.getElementById("prevMonthBtn");
+    const nextMonthBtn = document.getElementById("nextMonthBtn");
+    const bookingForm = document.getElementById("bookingForm");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const serviceTypeSelect = document.getElementById("serviceType");
+    const treatmentSelect = document.getElementById("treatment");
+    const timeSlotsContainer = document.getElementById("timeSlotsContainer");
+    const selectedInfo = document.getElementById("selectedInfo");
+    const calendarGrid = document.getElementById("calendarGrid");
+
+    // ========== OPEN / CLOSE MODAL ==========
+    function openModal(service = null, treatment = null) {
+        modal.classList.add("active");
+        if (service) {
+            serviceTypeSelect.value = service;
+            selectedService = service;
+            populateTreatments(service);
+            if (treatment) {
+                treatmentSelect.value = treatment;
+                selectedTreatment = treatment;
+            }
+        }
+        updateSelectedInfo();
+        if (selectedDateStr) renderTimeSlots();
+        updateConfirmButton();
+    }
+
+    function closeModal() {
+        modal.classList.remove("active");
+    }
+
+    // All Book Now / service buttons
+    document.querySelectorAll(".open-booking-trigger").forEach(btn => {
+        btn.addEventListener("click", function () {
+            const service = this.dataset.service || null;
+            const treatment = this.dataset.treatment || null;
+            openModal(service, treatment);
+        });
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    // ========== SERVICE / TREATMENT SELECT ==========
+    serviceTypeSelect.addEventListener("change", function () {
+        selectedService = this.value || null;
+        selectedTreatment = null;
+        populateTreatments(selectedService);
+        renderTimeSlots();
+        updateSelectedInfo();
+        updateConfirmButton();
+    });
+
+    treatmentSelect.addEventListener("change", function () {
+        selectedTreatment = this.value || null;
+        updateSelectedInfo();
+        updateConfirmButton();
+    });
+
+    function populateTreatments(service) {
+        treatmentSelect.innerHTML = '<option value="">-- Select Treatment --</option>';
+        if (service && treatments[service]) {
+            treatments[service].forEach(t => {
+                const opt = document.createElement("option");
+                opt.value = t;
+                opt.textContent = t;
+                treatmentSelect.appendChild(opt);
+            });
+        }
+    }
+
+    // ========== CALENDAR ==========
+    prevMonthBtn.addEventListener("click", () => changeMonth(-1));
+    nextMonthBtn.addEventListener("click", () => changeMonth(1));
+
+    function changeMonth(step) {
+        displayedMonth += step;
+        if (displayedMonth > 11) {
+            displayedMonth = 0;
+            displayedYear++;
+        } else if (displayedMonth < 0) {
+            displayedMonth = 11;
+            displayedYear--;
+        }
+        renderCalendar();
+    }
+
+    function formatDateKey(year, month, day) {
+        return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function renderCalendar() {
+        const monthNames = ["January","February","March","April","May","June",
+                            "July","August","September","October","November","December"];
+        document.getElementById("monthYearDisplay").textContent = `${monthNames[displayedMonth]} ${displayedYear}`;
+
+        calendarGrid.innerHTML = "";
+
+        // Day names
+        ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d => {
+            const el = document.createElement("div");
+            el.className = "day-name";
+            el.textContent = d;
+            calendarGrid.appendChild(el);
+        });
+
+        const firstDayIndex = new Date(displayedYear, displayedMonth, 1).getDay();
+        const daysInMonth = new Date(displayedYear, displayedMonth + 1, 0).getDate();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        // Empty cells
+        for (let i = 0; i < firstDayIndex; i++) {
+            const empty = document.createElement("div");
+            empty.className = "calendar-day empty";
+            calendarGrid.appendChild(empty);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const cellDate = new Date(displayedYear, displayedMonth, day);
+            cellDate.setHours(0, 0, 0, 0);
+            const dateKey = formatDateKey(displayedYear, displayedMonth + 1, day);
+
+            const cell = document.createElement("div");
+            cell.className = "calendar-day";
+            if (cellDate < today) cell.classList.add("past");
+            if (selectedDateStr === dateKey) cell.classList.add("selected");
+
+            const dayNum = document.createElement("div");
+            dayNum.className = "day-number";
+            dayNum.textContent = day;
+            cell.appendChild(dayNum);
+
+            // Show booking pills summary
+            const dayBookings = bookings[dateKey] || {};
+            let hairCount = 0, nailCount = 0;
+            Object.values(dayBookings).forEach(slot => {
+                hairCount += (slot.hair || 0);
+                nailCount += (slot.nail || 0);
+            });
+
+            const pills = document.createElement("div");
+            pills.className = "booking-pills";
+            if (hairCount > 0) {
+                const p = document.createElement("div");
+                p.className = "pill pill-hair";
+                p.textContent = `Hair: ${hairCount}`;
+                pills.appendChild(p);
+            }
+            if (nailCount > 0) {
+                const p = document.createElement("div");
+                p.className = "pill pill-nail";
+                p.textContent = `Nail: ${nailCount}`;
+                pills.appendChild(p);
+            }
+            cell.appendChild(pills);
+
+            if (!cell.classList.contains("past")) {
+                cell.addEventListener("click", () => {
+                    // Remove previous selected
+                    document.querySelectorAll(".calendar-day.selected").forEach(el => el.classList.remove("selected"));
+                    cell.classList.add("selected");
+                    selectedDateStr = dateKey;
+                    selectedTimeStr = null;
+                    updateSelectedInfo();
+                    renderTimeSlots();
+                    updateConfirmButton();
+                    // Also open modal if not already open
+                    if (!modal.classList.contains("active")) {
+                        openModal(selectedService, selectedTreatment);
+                    }
+                });
+            }
+
+            calendarGrid.appendChild(cell);
+        }
+    }
+
+    // ========== TIME SLOTS ==========
+    function renderTimeSlots() {
+        timeSlotsContainer.innerHTML = "";
+        if (!selectedDateStr) {
+            timeSlotsContainer.innerHTML = '<p style="grid-column:1/-1;color:#888;font-size:0.9rem;">Pick a date first</p>';
+            return;
+        }
+        if (!selectedService) {
+            timeSlotsContainer.innerHTML = '<p style="grid-column:1/-1;color:#888;font-size:0.9rem;">Select a service type first</p>';
+            return;
+        }
+
+        const dayBookings = bookings[selectedDateStr] || {};
+        const max = capacity[selectedService] || 1;
+
+        availableHours.forEach(time => {
+            const slotData = dayBookings[time] || { hair: 0, nail: 0 };
+            const currentCount = slotData[selectedService] || 0;
+            const isFull = currentCount >= max;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "time-slot-btn";
+            btn.textContent = time;
+            if (isFull) btn.disabled = true;
+            if (selectedTimeStr === time) btn.classList.add("selected");
+
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".time-slot-btn.selected").forEach(el => el.classList.remove("selected"));
+                btn.classList.add("selected");
+                selectedTimeStr = time;
+                updateSelectedInfo();
+                updateConfirmButton();
+            });
+
+            timeSlotsContainer.appendChild(btn);
+        });
+    }
+
+    // ========== HELPERS ==========
+    function updateSelectedInfo() {
+        let text = "";
+        if (selectedDateStr) text += `Date: <strong>${selectedDateStr}</strong>`;
+        if (selectedTimeStr) text += ` &nbsp;•&nbsp; Time: <strong>${selectedTimeStr}</strong>`;
+        if (selectedService) text += `<br>Service: <strong>${selectedService === "hair" ? "Hair Studio" : "Nail Studio"}</strong>`;
+        if (selectedTreatment) text += ` — ${selectedTreatment}`;
+        selectedInfo.innerHTML = text || "Select a date on the calendar or choose a service first.";
+    }
+
+    function updateConfirmButton() {
+        confirmBtn.disabled = !(selectedDateStr && selectedTimeStr && selectedService && selectedTreatment);
+    }
+
+    // ========== FORM SUBMIT ==========
+    bookingForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (!selectedDateStr || !selectedTimeStr || !selectedService || !selectedTreatment) {
+            alert("Please complete all selections.");
+            return;
+        }
+
+        const name = document.getElementById("clientName").value.trim();
+        const phone = document.getElementById("clientPhone").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+
+        if (!name || !phone) {
+            alert("Name and phone are required.");
+            return;
+        }
+
+        // Save booking
+        if (!bookings[selectedDateStr]) bookings[selectedDateStr] = {};
+        if (!bookings[selectedDateStr][selectedTimeStr]) {
+            bookings[selectedDateStr][selectedTimeStr] = { hair: 0, nail: 0 };
+        }
+        bookings[selectedDateStr][selectedTimeStr][selectedService]++;
+        localStorage.setItem("gloGlamBookings", JSON.stringify(bookings));
+
+        // Success message
+        const msg = `✅ Appointment Confirmed!\n\n` +
+                    `Name: ${name}\n` +
+                    `Phone: ${phone}\n` +
+                    `Date: ${selectedDateStr}\n` +
+                    `Time: ${selectedTimeStr}\n` +
+                    `Service: ${selectedService === "hair" ? "Hair" : "Nail"} — ${selectedTreatment}\n\n` +
+                    `We will contact you on WhatsApp shortly.`;
+        alert(msg);
+
+        // Optional: open WhatsApp
+        const whatsappText = encodeURIComponent(
+            `Hi Glo & Glam! I just booked:\n` +
+            `${selectedTreatment} (${selectedService})\n` +
+            `Date: ${selectedDateStr} at ${selectedTimeStr}\n` +
+            `Name: ${name}\nPhone: ${phone}`
+        );
+        // Uncomment and put your number if you want auto WhatsApp:
+        // window.open(`https://wa.me/27XXXXXXXXX?text=${whatsappText}`, "_blank");
+
+        // Reset
+        selectedTimeStr = null;
+        bookingForm.reset();
+        treatmentSelect.innerHTML = '<option value="">-- Select Treatment --</option>';
+        selectedService = null;
+        selectedTreatment = null;
+        updateSelectedInfo();
+        updateConfirmButton();
+        closeModal();
+        renderCalendar();
+    });
+
+    // ========== INIT ==========
+    renderCalendar();
+});
+</script>
+</body>
+</html>
